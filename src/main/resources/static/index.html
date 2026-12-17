@@ -1,0 +1,1025 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TravelEase | Travel & Tourism Booking</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{background:#f7f9fc;color:#1f2937;line-height:1.6}
+button{border:none;border-radius:8px;padding:12px 20px;background:#087f8c;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+button:hover{background:#065e68}
+button:disabled{opacity:.6;cursor:not-allowed}
+input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+a{color:#087f8c}
+.modern-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;padding:18px 5%;background:white;box-shadow:0 2px 15px #00000012;position:sticky;top:0;z-index:100}
+.logo{font-size:27px;font-weight:800;color:#172554}
+.logo span{color:#f59e0b}
+.nav-links,.auth-nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.nav-links a{text-decoration:none;color:#334155;font-weight:600}
+.nav-links a:hover{color:#087f8c}
+.auth-nav button{padding:10px 16px}
+#userButtons{display:none;align-items:center;gap:10px;flex-wrap:wrap}
+#welcomeUser{font-weight:bold;color:#12304a}
+#adminNavButton{display:none;background:#172554}
+.hero{min-height:520px;display:flex;align-items:center;justify-content:center;text-align:center;padding:70px 20px;color:white;background:linear-gradient(#061b33a8,#061b33a8),url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85") center/cover no-repeat}
+.hero-content{max-width:800px}
+.hero h1{font-size:clamp(38px,6vw,65px);line-height:1.15;margin-bottom:20px}
+.hero p{font-size:19px;margin-bottom:28px}
+.hero button{background:#f59e0b;color:#172554}
+.section{padding:65px 6%;max-width:1400px;margin:auto}
+.section h2{font-size:32px;color:#12304a;text-align:center;margin-bottom:15px}
+.section>p{text-align:center;color:#64748b;margin-bottom:25px}
+.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px;margin-top:30px}
+.card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 5px 20px #00000012;transition:.2s}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 25px #0000001c}
+.destination-img{width:100%;height:220px;object-fit:cover}
+.card-content{padding:22px}
+.card-content h3{color:#12304a;font-size:23px;margin-bottom:10px}
+.card-content p{margin-bottom:10px;color:#475569}
+.card-content button{width:100%;margin-top:10px}
+.booking-modal{display:none;position:fixed;inset:0;z-index:1000;background:#000000a6;padding:20px;overflow-y:auto;align-items:center;justify-content:center}
+.booking-modal.active{display:flex}
+.modal-content{background:white;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;border-radius:15px;padding:30px;position:relative;box-shadow:0 10px 35px #00000030}
+.modal-content h2{color:#12304a;margin-bottom:8px}
+.modal-content>p{color:#64748b;margin-bottom:18px}
+.booking-close{float:right;background:#e2e8f0;color:#334155;padding:7px 12px;font-size:13px}
+.form-box{margin-top:20px}
+.form-box label{display:block;font-weight:600;margin:13px 0 6px}
+.form-box input,.form-box select{margin-bottom:5px}
+.form-box>button{width:100%;margin-top:18px}
+.form-message{margin-top:12px;font-weight:600;overflow-wrap:anywhere}
+.success{color:#15803d}
+.error{color:#dc2626}
+.password-wrap{display:flex;gap:8px}
+.password-wrap input{flex:1;min-width:0}
+.password-wrap button{padding:8px 12px}
+#profileBox{background:#f1f5f9;padding:18px;border-radius:10px;margin-top:20px}
+#profileBox h3{color:#12304a}
+#profileBox p{margin-top:7px}
+.booking-card{background:white;border-radius:12px;padding:22px;margin:20px 0;box-shadow:0 4px 15px #00000012}
+.booking-card h3{color:#12304a;margin-bottom:10px}
+.booking-card p{margin-bottom:8px;overflow-wrap:anywhere}
+.booking-card button{margin:10px 8px 0 0}
+.cancel-btn,.payment-failed-btn{background:#dc2626}
+.cancel-btn:hover,.payment-failed-btn:hover{background:#991b1b}
+.print-btn{background:#334155}
+.print-btn:hover{background:#1e293b}
+.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin:30px 0}
+.admin-stat-card{background:white;padding:24px;border-radius:12px;box-shadow:0 4px 15px #00000012;border-left:5px solid #087f8c}
+.admin-stat-card h3{font-size:16px;color:#64748b}
+.admin-stat-card p{font-size:32px;font-weight:bold;color:#12304a;margin-top:8px}
+.admin-heading{color:#12304a;margin:35px 0 15px}
+.admin-table-wrap{width:100%;overflow-x:auto;background:white;border-radius:12px;box-shadow:0 4px 15px #00000012;margin-bottom:25px}
+.admin-table{width:100%;min-width:900px;border-collapse:collapse}
+.admin-table th,.admin-table td{padding:13px 15px;border-bottom:1px solid #e2e8f0;text-align:left;white-space:nowrap}
+.admin-table th{background:#12304a;color:white}
+.admin-table tr:hover td{background:#f8fafc}
+.admin-table select{min-width:120px;padding:8px}
+.admin-table button{padding:9px 12px;font-size:13px}
+.admin-message{color:#dc2626;font-weight:600;margin:12px 0}
+.info-box{background:white;padding:28px;border-radius:12px;box-shadow:0 4px 15px #0000000d;margin-top:25px}
+.info-box h3{color:#12304a;margin:18px 0 6px}
+.info-box p{color:#475569}
+.payment-summary{background:#f1f5f9;padding:16px;border-radius:10px;margin:18px 0}
+.payment-summary p{margin:7px 0}
+.payment-note{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;padding:12px;border-radius:8px;font-size:13px;margin:15px 0}
+.payment-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.payment-success-btn{background:#15803d}
+.payment-success-btn:hover{background:#166534}
+.payment-status{display:inline-block;padding:5px 10px;border-radius:20px;font-size:13px;font-weight:bold;background:#e2e8f0;color:#334155}
+.payment-status.success{background:#dcfce7;color:#166534}
+.payment-status.failed{background:#fee2e2;color:#991b1b}
+.admin-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:15px 0 20px}
+footer{background:#12304a;color:white;text-align:center;padding:30px 15px}
+footer p{margin:5px 0}
+@media(max-width:768px){
+.modern-nav{justify-content:center}
+.nav-links,.auth-nav{justify-content:center}
+.hero{min-height:430px}
+.section{padding:45px 5%}
+.modal-content{padding:22px}
+}
+@media(max-width:480px){.payment-actions{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+
+<nav class="modern-nav">
+    <div class="logo">Travel<span>Ease</span></div>
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#myBookings">My Bookings</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#faq">FAQ</a>
+    </div>
+    <div class="auth-nav" id="authButtons">
+        <button onclick="openAuth('login')">Login</button>
+        <button onclick="openAuth('register')">Register</button>
+    </div>
+    <div class="auth-nav" id="userButtons">
+        <span id="welcomeUser"></span>
+        <button onclick="showProfile()">My Profile</button>
+        <button id="adminNavButton" onclick="showAdminDashboard()">Admin Dashboard</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Explore The World With TravelEase</h1>
+        <p>Discover beautiful destinations and make unforgettable memories with us.</p>
+        <button onclick="document.getElementById('destinations').scrollIntoView({behavior:'smooth'})">Explore Destinations</button>
+    </div>
+</section>
+
+<section class="section" id="destinations">
+    <h2>Popular Destinations</h2>
+    <p>Choose your favourite destination and book your journey.</p>
+    <input type="text" id="searchDestination" placeholder="Search destination..." style="max-width:500px;display:block;margin:25px auto 0;">
+    <div class="places" id="destinationCards">
+        <div class="card" data-name="ujjain">
+            <img class="destination-img" src="https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=900&q=80" alt="Ujjain">
+            <div class="card-content">
+                <h3>Ujjain</h3>
+                <p>Visit the sacred Mahakaleshwar Jyotirlinga temple.</p>
+                <p><strong>Price:</strong> ₹2,999 per person</p>
+                <button onclick="openBooking('Ujjain')">Book Now</button>
+            </div>
+        </div>
+        <div class="card" data-name="kedarnath">
+            <img class="destination-img" src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=80" alt="Kedarnath">
+            <div class="card-content">
+                <h3>Kedarnath</h3>
+                <p>Experience the divine beauty of the Himalayas.</p>
+                <p><strong>Price:</strong> ₹7,999 per person</p>
+                <button onclick="openBooking('Kedarnath')">Book Now</button>
+            </div>
+        </div>
+        <div class="card" data-name="pithapuram">
+            <img class="destination-img" src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=900&q=80" alt="Pithapuram">
+            <div class="card-content">
+                <h3>Pithapuram</h3>
+                <p>Visit the holy place of Shri Pada Shri Vallabha.</p>
+                <p><strong>Price:</strong> ₹3,499 per person</p>
+                <button onclick="openBooking('Pithapuram')">Book Now</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="booking-modal" id="authModal">
+    <div class="modal-content">
+        <button class="booking-close" onclick="closeAuth()">Close</button>
+        <div id="loginFormBox">
+            <h2>Login</h2>
+            <p>Login to your TravelEase account</p>
+            <form id="loginForm" class="form-box">
+                <label>Email</label>
+                <input type="email" id="loginEmail" required>
+                <label>Password</label>
+                <div class="password-wrap">
+                    <input type="password" id="loginPassword" required>
+                    <button type="button" onclick="togglePassword('loginPassword')">Show</button>
+                </div>
+                <button type="submit">Login</button>
+                <p class="form-message" id="loginMessage"></p>
+            </form>
+            <p>Don't have an account? <a href="#" onclick="openAuth('register');return false;">Register here</a></p>
+        </div>
+        <div id="registerFormBox" style="display:none;">
+            <h2>Create Account</h2>
+            <p>Register to start your journey</p>
+            <form id="registerForm" class="form-box">
+                <label>Full Name</label>
+                <input type="text" id="registerName" required>
+                <label>Email</label>
+                <input type="email" id="registerEmail" required>
+                <label>Mobile Number</label>
+                <input type="tel" id="registerMobile" pattern="[0-9]{10}" maxlength="10" required>
+                <label>Password</label>
+                <div class="password-wrap">
+                    <input type="password" id="registerPassword" minlength="8" required>
+                    <button type="button" onclick="togglePassword('registerPassword')">Show</button>
+                </div>
+                <button type="submit">Register</button>
+                <p class="form-message" id="registerMessage"></p>
+            </form>
+            <p>Already have an account? <a href="#" onclick="openAuth('login');return false;">Login here</a></p>
+        </div>
+    </div>
+</div>
+
+<div class="booking-modal" id="bookingModal">
+    <div class="modal-content">
+        <button class="booking-close" onclick="closeBooking()">Close</button>
+        <h2>Book Your Trip</h2>
+        <p>Fill in your travel details</p>
+        <form id="bookingForm" class="form-box">
+            <label>Full Name</label>
+            <input type="text" id="bookingName" required>
+            <label>Mobile Number</label>
+            <input type="tel" id="bookingMobile" pattern="[0-9]{10}" maxlength="10" required>
+            <label>Destination</label>
+            <select id="bookingDestination" required onchange="calculatePrice()">
+                <option value="">Select Destination</option>
+                <option value="Ujjain">Ujjain</option>
+                <option value="Kedarnath">Kedarnath</option>
+                <option value="Pithapuram">Pithapuram</option>
+            </select>
+            <label>Travel Date</label>
+            <input type="date" id="travelDate" required>
+            <label>Number of Passengers</label>
+            <input type="number" id="passengers" min="1" max="20" value="1" required oninput="calculatePrice()">
+            <p style="margin-top:15px;font-size:18px;">Total Price: <strong id="totalPrice">₹0</strong></p>
+            <button type="submit">Continue to Payment</button>
+            <p class="form-message" id="bookingMessage"></p>
+        </form>
+    </div>
+</div>
+
+<div class="booking-modal" id="paymentModal">
+    <div class="modal-content">
+        <button class="booking-close" onclick="closePayment()">Close</button>
+        <h2>Complete Your Payment</h2>
+        <p>Choose a demo payment method.</p>
+        <div class="payment-summary">
+            <p><strong>Booking ID:</strong> <span id="paymentBookingId">-</span></p>
+            <p><strong>Destination:</strong> <span id="paymentDestination">-</span></p>
+            <p><strong>Passengers:</strong> <span id="paymentPassengers">-</span></p>
+            <p><strong>Total Amount:</strong> ₹<span id="paymentAmount">0</span></p>
+        </div>
+        <div class="form-box">
+            <label>Payment Method</label>
+            <select id="paymentMethod">
+                <option value="UPI">UPI</option>
+                <option value="CARD">Debit / Credit Card</option>
+                <option value="CASH">Cash</option>
+            </select>
+            <div class="payment-note">Demo Payment Only. No real money will be charged. Do not enter real card details, CVV or banking passwords.</div>
+            <p class="form-message" id="paymentMessage">Select a method and simulate a payment result.</p>
+            <div class="payment-actions">
+                <button type="button" class="payment-success-btn" id="paymentSuccessButton" onclick="submitDemoPayment('SUCCESS')">Simulate Success</button>
+                <button type="button" class="payment-failed-btn" id="paymentFailedButton" onclick="submitDemoPayment('FAILED')">Simulate Failure</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="section" id="profileSection" style="display:none;">
+    <h2>My Profile</h2>
+    <div class="form-box">
+        <div id="profileBox">
+            <h3>Account Details</h3>
+            <p><strong>Name:</strong> <span id="profileName"></span></p>
+            <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+        </div>
+        <h3 style="margin-top:25px;color:#12304a;">Change Password</h3>
+        <form id="changePasswordForm">
+            <label>Current Password</label>
+            <input type="password" id="currentPassword" required>
+            <label>New Password</label>
+            <input type="password" id="newPassword" minlength="8" required>
+            <label>Confirm New Password</label>
+            <input type="password" id="confirmPassword" minlength="8" required>
+            <button type="submit">Update Password</button>
+            <p class="form-message" id="passwordMessage"></p>
+        </form>
+    </div>
+</section>
+
+<section class="section" id="myBookings">
+    <h2>My Bookings</h2>
+    <p>View and manage your travel bookings and payment history.</p>
+    <div id="bookingsMessage" class="form-message"></div>
+    <div id="bookingsList"></div>
+</section>
+
+<section class="section" id="adminDashboard" style="display:none;">
+    <h2>Admin Dashboard</h2>
+    <p>Manage registered users and all travel bookings.</p>
+    <div id="adminMessage" class="admin-message"></div>
+
+    <div class="admin-stats">
+        <div class="admin-stat-card"><h3>Total Users</h3><p id="adminTotalUsers">0</p></div>
+        <div class="admin-stat-card"><h3>Total Bookings</h3><p id="adminTotalBookings">0</p></div>
+        <div class="admin-stat-card"><h3>Confirmed Bookings</h3><p id="adminConfirmedBookings">0</p></div>
+        <div class="admin-stat-card"><h3>Cancelled Bookings</h3><p id="adminCancelledBookings">0</p></div>
+        <div class="admin-stat-card"><h3>Completed Bookings</h3><p id="adminCompletedBookings">0</p></div>
+        <div class="admin-stat-card"><h3>Total Passengers</h3><p id="adminTotalPassengers">0</p></div>
+        <div class="admin-stat-card"><h3>Total Revenue</h3><p id="adminTotalRevenue">₹0</p></div>
+        <div class="admin-stat-card"><h3>Successful Payments</h3><p id="adminSuccessfulPayments">0</p></div>
+        <div class="admin-stat-card"><h3>Failed Payments</h3><p id="adminFailedPayments">0</p></div>
+    </div>
+
+    <h3 class="admin-heading">Registered Users</h3>
+    <div class="admin-table-wrap">
+        <table class="admin-table">
+            <thead><tr><th>ID</th><th>Full Name</th><th>Email</th><th>Mobile</th></tr></thead>
+            <tbody id="adminUsersTable"><tr><td colspan="4">Loading users...</td></tr></tbody>
+        </table>
+    </div>
+
+    <h3 class="admin-heading">All Bookings & Payment Details</h3>
+
+    <div class="admin-filters">
+        <input type="text" id="adminBookingSearch"
+               placeholder="Search ID, name, email, mobile or destination..."
+               oninput="filterAdminBookings()">
+
+        <select id="adminStatusFilter" onchange="filterAdminBookings()">
+            <option value="">All Booking Statuses</option>
+            <option value="Pending Payment">Pending Payment</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Payment Failed">Payment Failed</option>
+            <option value="Cancelled">Cancelled</option>
+            <option value="Completed">Completed</option>
+        </select>
+
+        <select id="adminPaymentFilter" onchange="filterAdminBookings()">
+            <option value="">All Payment Statuses</option>
+            <option value="PENDING">PENDING</option>
+            <option value="SUCCESS">SUCCESS</option>
+            <option value="FAILED">FAILED</option>
+        </select>
+    </div>
+
+    <div class="admin-table-wrap">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Booking ID</th><th>Customer Name</th><th>Email</th>
+                    <th>Mobile</th><th>Destination</th><th>Travel Date</th>
+                    <th>Passengers</th><th>Total Price</th><th>Booking Status</th>
+                    <th>Payment Method</th><th>Payment Status</th><th>Payment Reference</th><th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="adminBookingsTable"><tr><td colspan="13">Loading bookings...</td></tr></tbody>
+        </table>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <h2>About TravelEase</h2>
+    <div class="info-box">
+        <p>TravelEase is a travel and tourism booking website designed to make trip planning simple and convenient. Users can explore destinations, register an account, book trips and manage their bookings from one place.</p>
+        <h3>Our Mission</h3>
+        <p>Our mission is to make travel planning easy and help people explore beautiful destinations with comfort and confidence.</p>
+        <h3>Why Choose TravelEase?</h3>
+        <p>Easy booking process, user-friendly interface, secure login and convenient booking management.</p>
+    </div>
+</section>
+
+<section class="section" id="contact">
+    <h2>Contact Us</h2>
+    <div class="info-box">
+        <p>If you have any questions about bookings or destinations, you can contact us.</p>
+        <h3>Email</h3><p>support@travelease.com</p>
+        <h3>Phone</h3><p>+91 9876543210</p>
+        <h3>Address</h3><p>India</p>
+    </div>
+</section>
+
+<section class="section" id="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="info-box">
+        <h3>1. How can I book a trip?</h3><p>Register or login, select a destination, fill in the booking details and complete the demo payment.</p>
+        <h3>2. Can I see my bookings?</h3><p>Yes. Login and visit the My Bookings section.</p>
+        <h3>3. Can I cancel my booking?</h3><p>Pending bookings can be cancelled from My Bookings. Contact admin for confirmed bookings.</p>
+        <h3>4. How can I change my password?</h3><p>Login, open My Profile and use the Change Password section.</p>
+        <h3>5. Is payment real?</h3><p>No. TravelEase uses a simulated demo payment system for project demonstration only.</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 TravelEase. All Rights Reserved.</p>
+    <p>Explore • Travel • Discover</p>
+</footer>
+
+<script>
+async function readResponse(response) {
+    const text = await response.text();
+    let data = {};
+    try { data = text ? JSON.parse(text) : {}; }
+    catch { throw new Error("Invalid server response. Please check backend."); }
+    if (!response.ok) throw new Error(data.message || data.detail || data.error || "Request failed.");
+    return data;
+}
+
+// AUTH
+function openAuth(type) {
+    document.getElementById("authModal").classList.add("active");
+    document.getElementById("loginFormBox").style.display = type === "login" ? "block" : "none";
+    document.getElementById("registerFormBox").style.display = type === "register" ? "block" : "none";
+}
+function closeAuth() { document.getElementById("authModal").classList.remove("active"); }
+function togglePassword(id) {
+    const input = document.getElementById(id);
+    input.type = input.type === "password" ? "text" : "password";
+}
+
+// REGISTER
+document.getElementById("registerForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+    const message = document.getElementById("registerMessage");
+    const user = {
+        fullName: document.getElementById("registerName").value.trim(),
+        email: document.getElementById("registerEmail").value.trim(),
+        mobile: document.getElementById("registerMobile").value.trim(),
+        password: document.getElementById("registerPassword").value
+    };
+    message.textContent = "Creating account...";
+    try {
+        const response = await fetch("/api/auth/register", {
+            method: "POST", headers: {"Content-Type":"application/json"},
+            body: JSON.stringify(user), credentials: "same-origin"
+        });
+        const result = await readResponse(response);
+        message.className = "form-message success";
+        message.textContent = result.message || "Registration successful.";
+        document.getElementById("registerForm").reset();
+        setTimeout(() => {
+            openAuth("login");
+            document.getElementById("loginEmail").value = user.email;
+            document.getElementById("loginMessage").textContent = "Registration successful! Please login.";
+        }, 1000);
+    } catch(error) {
+        message.className = "form-message error";
+        message.textContent = error.message;
+    }
+});
+
+// LOGIN
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+    const message = document.getElementById("loginMessage");
+    const credentialsData = {
+        email: document.getElementById("loginEmail").value.trim(),
+        password: document.getElementById("loginPassword").value
+    };
+    message.textContent = "Logging in...";
+    try {
+        const response = await fetch("/api/auth/login", {
+            method: "POST", headers: {"Content-Type":"application/json"},
+            credentials: "same-origin", body: JSON.stringify(credentialsData)
+        });
+        const result = await readResponse(response);
+        message.className = "form-message success";
+        message.textContent = result.message || "Login successful.";
+        updateLoginUI(result);
+        document.getElementById("loginForm").reset();
+        setTimeout(closeAuth, 700);
+    } catch(error) {
+        message.className = "form-message error";
+        message.textContent = error.message;
+    }
+});
+
+function updateLoginUI(user) {
+    document.getElementById("authButtons").style.display = "none";
+    document.getElementById("userButtons").style.display = "flex";
+    document.getElementById("welcomeUser").textContent = "Hi, " + (user.fullName || "User");
+    document.getElementById("profileName").textContent = user.fullName || "";
+    document.getElementById("profileEmail").textContent = user.email || "";
+    checkAdminAccess();
+    loadBookings();
+}
+
+async function checkLogin() {
+    try {
+        const response = await fetch("/api/auth/me", {credentials:"same-origin"});
+        if (!response.ok) return;
+        const user = await response.json();
+        updateLoginUI(user);
+    } catch(error) {
+        console.log("User is not logged in.");
+    }
+}
+
+// PROFILE
+function showProfile() {
+    const section = document.getElementById("profileSection");
+    section.style.display = "block";
+    section.scrollIntoView({behavior:"smooth"});
+}
+
+// CHANGE PASSWORD
+document.getElementById("changePasswordForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+    const currentPassword = document.getElementById("currentPassword").value;
+    const newPassword = document.getElementById("newPassword").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const message = document.getElementById("passwordMessage");
+
+    if (newPassword !== confirmPassword) {
+        message.className = "form-message error";
+        message.textContent = "New passwords do not match.";
+        return;
+    }
+    if (newPassword.length < 8) {
+        message.className = "form-message error";
+        message.textContent = "Password must be at least 8 characters.";
+        return;
+    }
+    message.textContent = "Updating password...";
+    try {
+        const response = await fetch("/api/auth/change-password", {
+            method:"POST", headers:{"Content-Type":"application/json"},
+            credentials:"same-origin",
+            body:JSON.stringify({currentPassword,newPassword})
+        });
+        const result = await readResponse(response);
+        message.className = "form-message success";
+        message.textContent = result.message || "Password updated.";
+        document.getElementById("changePasswordForm").reset();
+    } catch(error) {
+        message.className = "form-message error";
+        message.textContent = error.message;
+    }
+});
+
+// LOGOUT
+async function logout() {
+    if (!confirm("Are you sure you want to logout?")) return;
+    try {
+        const response = await fetch("/api/auth/logout", {
+            method:"POST", credentials:"same-origin"
+        });
+        await readResponse(response);
+        document.getElementById("authButtons").style.display = "flex";
+        document.getElementById("userButtons").style.display = "none";
+        document.getElementById("welcomeUser").textContent = "";
+        document.getElementById("profileSection").style.display = "none";
+        document.getElementById("paymentModal").classList.remove("active");
+        document.getElementById("bookingsList").replaceChildren();
+        document.getElementById("adminNavButton").style.display = "none";
+        document.getElementById("adminDashboard").style.display = "none";
+        document.getElementById("adminUsersTable").replaceChildren();
+        document.getElementById("adminBookingsTable").replaceChildren();
+        currentPaymentBookingId = null;
+        alert("Logged out successfully!");
+    } catch(error) {
+        alert(error.message);
+    }
+}
+
+// CLOSE MODALS ON OUTSIDE CLICK
+document.querySelectorAll(".booking-modal").forEach(modal => {
+    modal.addEventListener("click", function(event) {
+        if (event.target === this) this.classList.remove("active");
+    });
+});
+
+// BOOKING MODAL
+function openBooking(destinationName) {
+    if (destinationName) {
+        document.getElementById("bookingDestination").value = destinationName;
+        calculatePrice();
+    }
+    document.getElementById("bookingModal").classList.add("active");
+}
+function closeBooking() { document.getElementById("bookingModal").classList.remove("active"); }
+
+function calculatePrice() {
+    const destination = document.getElementById("bookingDestination").value;
+    const passengers = Number(document.getElementById("passengers").value);
+    const prices = {"Ujjain":2999,"Kedarnath":7999,"Pithapuram":3499};
+    document.getElementById("totalPrice").textContent =
+        "₹" + ((prices[destination] || 0) * passengers).toLocaleString("en-IN");
+}
+
+const today = new Date();
+const localToday = new Date(today.getTime() - today.getTimezoneOffset()*60000).toISOString().split("T")[0];
+document.getElementById("travelDate").min = localToday;
+
+// CREATE BOOKING
+document.getElementById("bookingForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+    const message = document.getElementById("bookingMessage");
+    const booking = {
+        fullName:document.getElementById("bookingName").value.trim(),
+        mobile:document.getElementById("bookingMobile").value.trim(),
+        destination:document.getElementById("bookingDestination").value,
+        travelDate:document.getElementById("travelDate").value,
+        passengers:Number(document.getElementById("passengers").value)
+    };
+    message.className = "form-message";
+    message.textContent = "Creating booking...";
+    try {
+        const response = await fetch("/api/bookings", {
+            method:"POST", headers:{"Content-Type":"application/json"},
+            credentials:"same-origin", body:JSON.stringify(booking)
+        });
+        const result = await readResponse(response);
+        if (!result.id) throw new Error("Booking ID was not received.");
+        document.getElementById("bookingForm").reset();
+        document.getElementById("totalPrice").textContent = "₹0";
+        closeBooking();
+        openPayment(result);
+    } catch(error) {
+        message.className = "form-message error";
+        message.textContent = "Error: " + error.message;
+    }
+});
+
+// DEMO PAYMENT
+let currentPaymentBookingId = null;
+
+function openPayment(booking) {
+    currentPaymentBookingId = booking.id;
+    document.getElementById("paymentBookingId").textContent = booking.id;
+    document.getElementById("paymentDestination").textContent = booking.destination;
+    document.getElementById("paymentPassengers").textContent = booking.passengers;
+    document.getElementById("paymentAmount").textContent =
+        Number(booking.totalPrice || 0).toLocaleString("en-IN");
+    document.getElementById("paymentMethod").value = "UPI";
+    const message = document.getElementById("paymentMessage");
+    message.className = "form-message";
+    message.textContent = "Select a method and simulate a payment result.";
+    document.getElementById("paymentModal").classList.add("active");
+}
+
+function closePayment() {
+    document.getElementById("paymentModal").classList.remove("active");
+}
+
+async function submitDemoPayment(outcome) {
+    if (!currentPaymentBookingId) {
+        alert("Booking not found. Please try again.");
+        return;
+    }
+    const method = document.getElementById("paymentMethod").value;
+    const message = document.getElementById("paymentMessage");
+    const successButton = document.getElementById("paymentSuccessButton");
+    const failedButton = document.getElementById("paymentFailedButton");
+
+    successButton.disabled = true;
+    failedButton.disabled = true;
+    message.className = "form-message";
+    message.textContent = "Processing demo payment...";
+
+    try {
+        const response = await fetch("/api/bookings/" + currentPaymentBookingId + "/payment", {
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            credentials:"same-origin",
+            body:JSON.stringify({paymentMethod:method,paymentOutcome:outcome})
+        });
+        const result = await readResponse(response);
+
+        if (result.paymentStatus === "SUCCESS") {
+            message.className = "form-message success";
+            message.textContent = "Payment successful! Booking confirmed. Reference: " + (result.paymentReference || "DEMO");
+
+            await loadBookings();
+
+            if (document.getElementById("adminDashboard").style.display !== "none") {
+                await loadAdminDashboard();
+            }
+
+            closePayment();
+            currentPaymentBookingId = null;
+        } else {
+            message.className = "form-message error";
+            message.textContent = "Demo payment failed. You can retry payment.";
+            await loadBookings();
+
+            if (document.getElementById("adminDashboard").style.display !== "none") {
+                await loadAdminDashboard();
+            }
+        }
+    } catch(error) {
+        message.className = "form-message error";
+        message.textContent = error.message;
+    } finally {
+        successButton.disabled = false;
+        failedButton.disabled = false;
+    }
+}
+
+// DESTINATION SEARCH
+document.getElementById("searchDestination").addEventListener("input", function() {
+    const searchText = this.value.toLowerCase();
+    document.querySelectorAll("#destinationCards .card").forEach(card => {
+        card.style.display = card.textContent.toLowerCase().includes(searchText) ? "" : "none";
+    });
+});
+
+// PRINT INVOICE
+function printInvoice(booking) {
+    const printWindow = window.open("", "_blank");
+    if (!printWindow) {
+        alert("Please allow pop-ups to print your invoice.");
+        return;
+    }
+    const safe = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    })[char]);
+
+    printWindow.document.write(`
+        <!DOCTYPE html><html><head><title>TravelEase Invoice</title>
+        <style>
+        body{font-family:Arial;padding:35px;color:#1f2937}
+        .invoice{max-width:650px;margin:auto;border:2px solid #087f8c;padding:25px;border-radius:12px}
+        h1{color:#087f8c}hr{margin:20px 0}p{margin:14px 0}
+        </style></head><body>
+        <div class="invoice">
+        <h1>TravelEase</h1><h2>Booking Invoice</h2><hr>
+        <p><strong>Booking ID:</strong> ${safe(booking.id)}</p>
+        <p><strong>Name:</strong> ${safe(booking.fullName)}</p>
+        <p><strong>Destination:</strong> ${safe(booking.destination)}</p>
+        <p><strong>Travel Date:</strong> ${safe(booking.travelDate)}</p>
+        <p><strong>Passengers:</strong> ${safe(booking.passengers)}</p>
+        <p><strong>Total Amount:</strong> ₹${safe(booking.totalPrice)}</p>
+        <p><strong>Booking Status:</strong> ${safe(booking.status)}</p>
+        <p><strong>Payment Method:</strong> ${safe(booking.paymentMethod || "Not selected")}</p>
+        <p><strong>Payment Status:</strong> ${safe(booking.paymentStatus || "PENDING")}</p>
+        <p><strong>Payment Reference:</strong> ${safe(booking.paymentReference || "Not available")}</p>
+        <p><strong>Payment Date:</strong> ${safe(booking.paymentDate || "Not available")}</p>
+        <hr><p>Thank you for choosing TravelEase!</p>
+        </div><script>window.onload=function(){window.print();};<\/script>
+        </body></html>
+    `);
+    printWindow.document.close();
+}
+
+// LOAD MY BOOKINGS
+async function loadBookings() {
+    const list = document.getElementById("bookingsList");
+    list.textContent = "Loading bookings...";
+    try {
+        const response = await fetch("/api/bookings", {credentials:"same-origin"});
+        const bookings = await readResponse(response);
+        list.replaceChildren();
+
+        if (!Array.isArray(bookings) || bookings.length === 0) {
+            list.textContent = "No bookings found.";
+            return;
+        }
+
+        bookings.forEach(booking => {
+            const card = document.createElement("div");
+            card.className = "booking-card";
+
+            const addLine = (label,value) => {
+                const p = document.createElement("p");
+                p.textContent = label + ": " + (value ?? "Not available");
+                card.appendChild(p);
+            };
+
+            const title = document.createElement("h3");
+            title.textContent = "Booking #" + booking.id;
+            card.appendChild(title);
+
+            addLine("Name",booking.fullName);
+            addLine("Destination",booking.destination);
+            addLine("Travel Date",booking.travelDate);
+            addLine("Passengers",booking.passengers);
+            addLine("Total Amount","₹" + Number(booking.totalPrice || 0).toLocaleString("en-IN"));
+            addLine("Booking Status",booking.status);
+            addLine("Payment Method",booking.paymentMethod || "Not selected");
+            addLine("Payment Status",booking.paymentStatus || "PENDING");
+            addLine("Payment Reference",booking.paymentReference || "Not available");
+            addLine("Payment Date",booking.paymentDate ? new Date(booking.paymentDate).toLocaleString("en-IN") : "Not available");
+
+            if (booking.status === "Pending Payment" || booking.paymentStatus === "FAILED") {
+                const payButton = document.createElement("button");
+                payButton.textContent = "Pay Now / Retry Payment";
+                payButton.addEventListener("click",() => openPayment(booking));
+                card.appendChild(payButton);
+            }
+
+            const invoiceButton = document.createElement("button");
+            invoiceButton.className = "print-btn";
+            invoiceButton.textContent = "Print Invoice";
+            invoiceButton.addEventListener("click",() => printInvoice(booking));
+            card.appendChild(invoiceButton);
+
+            if (booking.status !== "Cancelled" && booking.status !== "Confirmed" && booking.status !== "Completed") {
+                const cancelButton = document.createElement("button");
+                cancelButton.className = "cancel-btn";
+                cancelButton.textContent = "Cancel Booking";
+                cancelButton.addEventListener("click",async () => {
+                    if (!confirm("Are you sure you want to cancel this booking?")) return;
+                    try {
+                        const cancelResponse = await fetch("/api/bookings/" + booking.id + "/cancel", {
+                            method:"PUT",credentials:"same-origin"
+                        });
+                        await readResponse(cancelResponse);
+                        alert("Booking cancelled successfully!");
+                        await loadBookings();
+                    } catch(error) {
+                        alert(error.message);
+                    }
+                });
+                card.appendChild(cancelButton);
+            }
+            list.appendChild(card);
+        });
+    } catch(error) {
+        list.textContent = "Error: " + error.message;
+    }
+}
+
+// ADMIN DASHBOARD
+async function checkAdminAccess() {
+    const adminButton = document.getElementById("adminNavButton");
+    const adminSection = document.getElementById("adminDashboard");
+    adminButton.style.display = "none";
+    adminSection.style.display = "none";
+
+    try {
+        const response = await fetch("/api/admin/dashboard",{credentials:"same-origin"});
+        if (!response.ok) return;
+        const data = await response.json();
+        adminButton.style.display = "inline-block";
+        renderAdminDashboard(data);
+    } catch(error) {
+        console.log("Admin access not available.");
+    }
+}
+
+function showAdminDashboard() {
+    const section = document.getElementById("adminDashboard");
+    section.style.display = "block";
+    section.scrollIntoView({behavior:"smooth"});
+    loadAdminDashboard();
+}
+
+async function loadAdminDashboard() {
+    const message = document.getElementById("adminMessage");
+    message.textContent = "Loading admin dashboard...";
+
+    try {
+        const response = await fetch("/api/admin/dashboard",{credentials:"same-origin"});
+        const data = await readResponse(response);
+        renderAdminDashboard(data);
+        message.textContent = "";
+    } catch(error) {
+        message.textContent = error.message;
+    }
+}
+
+// ADMIN BOOKING SEARCH AND FILTER
+let adminBookingsData = [];
+
+function filterAdminBookings() {
+    const search = document.getElementById("adminBookingSearch").value.trim().toLowerCase();
+    const status = document.getElementById("adminStatusFilter").value;
+    const payment = document.getElementById("adminPaymentFilter").value;
+
+    const filtered = adminBookingsData.filter(booking => {
+        const searchable = [
+            booking.id,
+            booking.fullName,
+            booking.userEmail,
+            booking.mobile,
+            booking.destination
+        ].join(" ").toLowerCase();
+
+        return searchable.includes(search)
+            && (!status || booking.status === status)
+            && (!payment || (booking.paymentStatus || "PENDING") === payment);
+    });
+
+    renderAdminBookingRows(filtered);
+}
+
+// RENDER ADMIN BOOKING TABLE
+function renderAdminBookingRows(bookings) {
+    const table = document.getElementById("adminBookingsTable");
+    table.replaceChildren();
+
+    if (!bookings.length) {
+        const row = table.insertRow();
+        const cell = row.insertCell();
+        cell.colSpan = 13;
+        cell.textContent = "No matching bookings found.";
+        return;
+    }
+
+    bookings.forEach(booking => {
+        const row = table.insertRow();
+
+        const values = [
+            booking.id,
+            booking.fullName,
+            booking.userEmail,
+            booking.mobile,
+            booking.destination,
+            booking.travelDate,
+            booking.passengers,
+            "₹" + Number(booking.totalPrice || 0).toLocaleString("en-IN"),
+            booking.status,
+            booking.paymentMethod || "Not selected",
+            booking.paymentStatus || "PENDING",
+            booking.paymentReference || "Not available"
+        ];
+
+        values.forEach(value => {
+            const cell = row.insertCell();
+            cell.textContent = value ?? "";
+        });
+
+        const actionCell = row.insertCell();
+        const statusSelect = document.createElement("select");
+
+        ["Pending Payment","Confirmed","Cancelled","Completed","Payment Failed"].forEach(status => {
+            const option = document.createElement("option");
+            option.value = status;
+            option.textContent = status;
+            option.selected = status === booking.status;
+            statusSelect.appendChild(option);
+        });
+
+        actionCell.appendChild(statusSelect);
+
+        const updateButton = document.createElement("button");
+        updateButton.textContent = "Update";
+        updateButton.style.marginTop = "6px";
+
+        updateButton.addEventListener("click", async () => {
+            const newStatus = statusSelect.value;
+
+            if (!confirm("Change booking #" + booking.id + " status to " + newStatus + "?")) return;
+
+            updateButton.disabled = true;
+
+            try {
+                const response = await fetch("/api/admin/bookings/" + booking.id + "/status", {
+                    method:"PUT",
+                    headers:{"Content-Type":"application/json"},
+                    credentials:"same-origin",
+                    body:JSON.stringify({status:newStatus})
+                });
+
+                const result = await readResponse(response);
+                alert(result.message || "Booking status updated.");
+                await loadAdminDashboard();
+
+            } catch(error) {
+                alert(error.message);
+                updateButton.disabled = false;
+            }
+        });
+
+        actionCell.appendChild(document.createElement("br"));
+        actionCell.appendChild(updateButton);
+    });
+}
+
+// RENDER ADMIN DASHBOARD
+function renderAdminDashboard(data) {
+    document.getElementById("adminTotalUsers").textContent = data.totalUsers ?? 0;
+    document.getElementById("adminTotalBookings").textContent = data.totalBookings ?? 0;
+    document.getElementById("adminConfirmedBookings").textContent = data.confirmedBookings ?? 0;
+    document.getElementById("adminCancelledBookings").textContent = data.cancelledBookings ?? 0;
+    document.getElementById("adminCompletedBookings").textContent = data.completedBookings ?? 0;
+    document.getElementById("adminTotalPassengers").textContent = data.totalPassengers ?? 0;
+
+    document.getElementById("adminTotalRevenue").textContent =
+        "₹" + Number(data.totalRevenue ?? 0).toLocaleString("en-IN");
+
+    document.getElementById("adminSuccessfulPayments").textContent =
+        data.successfulPayments ?? 0;
+
+    document.getElementById("adminFailedPayments").textContent =
+        data.failedPayments ?? 0;
+
+    // USERS TABLE
+    const usersTable = document.getElementById("adminUsersTable");
+    usersTable.replaceChildren();
+
+    if (!data.users || data.users.length === 0) {
+        const row = usersTable.insertRow();
+        const cell = row.insertCell();
+        cell.colSpan = 4;
+        cell.textContent = "No users found.";
+    } else {
+        data.users.forEach(user => {
+            const row = usersTable.insertRow();
+
+            [user.id,user.fullName,user.email,user.mobile].forEach(value => {
+                const cell = row.insertCell();
+                cell.textContent = value ?? "";
+            });
+        });
+    }
+
+    // BOOKINGS TABLE
+    adminBookingsData = Array.isArray(data.bookings) ? data.bookings : [];
+    filterAdminBookings();
+}
+
+// INITIALIZE
+checkLogin();
+</script>
+
+</body>
+</html>
